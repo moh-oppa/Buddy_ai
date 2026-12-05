@@ -32,8 +32,8 @@ load_dotenv()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     api_key = os.getenv("AI_API_KEY")
-    ollama_host = os.getenv("AI_HOST", "https://ollama.com")
-    ollama_model = os.getenv("AI_MODEL", "gpt-oss:120b")
+    ollama_host = os.getenv("AI_HOST", "https://ollama.com/")
+    ollama_model = os.getenv("AI_MODEL", "llama3")
     if not api_key:
         raise RuntimeError("BuddyAI_API_KEY environment variable is not set.")
 
@@ -164,7 +164,7 @@ async def summary(request: Request, body: SummaryRequest, doc_id: str, db: Sessi
     )
     try:
         short = await request.app.state.client.chat(
-            model="gpt-oss:120b",
+            model="llama3",
             messages=[
                 {"role": "system", "content": template},
                 {"role": "user", "content": "summarize the provided document."},
@@ -194,7 +194,7 @@ async def chat(request: Request, body: ChatRequest, doc_id: str, db: Session = D
     messages.append({"role": "user", "content": body.message})
     try:
 
-        response = await request.app.state.client.chat(model="gpt-oss:120b", messages=messages)
+        response = await request.app.state.client.chat(model="llama3", messages=messages)
     except Exception as e:
         raise RuntimeError(f"Unable to complete action: {e}")
 
@@ -219,9 +219,8 @@ async def extract(request: Request, doc_id: str, db: Session = Depends(get_db)):
     The document content is: {docs.text}
     """
     try:
-        #ffggg
         response = await request.app.state.client.chat(
-            model="gpt-oss:120b",
+            model="llama3",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {
@@ -256,14 +255,13 @@ async def chat_stream(request: Request, body: ChatRequest, doc_id: str, db: Sess
 
     system_prompt = f"""You are a document analyst that answers questions about the provided document. Only use the information from the document to answer all questions. If the document does not contain the information needed to answer a question, respond with 'I don't know.' The document content is: {docs.text}"""
     messages = [{"role": "system", "content": system_prompt}]
-    #nothing new
 
     for msg in body.history:
         messages.append({"role": msg.role, "content": msg.content})
 
     messages.append({"role": "user", "content": body.message})
     try:
-        response = await request.app.state.client.chat(model="gpt-oss:120b", messages=messages, stream=True)
+        response = await request.app.state.client.chat(model="llama3", messages=messages, stream=True)
     except Exception as e:
         raise RuntimeError(f"Unable to complete action: {e}")
 

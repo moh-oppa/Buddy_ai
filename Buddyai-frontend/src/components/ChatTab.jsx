@@ -25,13 +25,13 @@ const ChatTab = () => {
       const res = await chatWithDocument(
         activeDoc.id,
         trimmed,
-        chatHistory        // send history BEFORE the new message
+        chatHistory        
       );
-      setChatHistory(res.data.history);       // ← Axios: res.data
+      setChatHistory(res.data.history);      
     } catch (err) {
       const message = err.response?.data?.detail || "Chat failed";
-      showToast(message, "error");            // ← Axios: err.response.data.detail
-      setChatHistory(chatHistory);            // roll back optimistic update
+      showToast(message, "error");           
+      setChatHistory(chatHistory);            
     } finally {
       setLoading(false);
     }

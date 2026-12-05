@@ -1,24 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../context/AppContext";
 import { fetchDocuments, uploadDocument, deleteDocument } from "../api.js";
+import ConfirmModal from "./ConfirmModal.jsx";
 
 const ALLOWED_TYPES = [
   "application/pdf",
   "text/plain",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
 
 const Sidebar = () => {
-  const {
-    documents, setDocuments,
-    activeDocId, setActiveDocId,
-    showToast
-  } = useApp();
+  const { documents, setDocuments, activeDocId, setActiveDocId, showToast } =
+    useApp();
 
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [loadingDocs, setLoadingDocs] = useState(true);
   const fileInputRef = useRef(null);
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   useEffect(() => {
     loadDocuments();
@@ -28,7 +27,8 @@ const Sidebar = () => {
     setLoadingDocs(true);
     try {
       const res = await fetchDocuments();
-      setDocuments(Array.isArray(res.data) ? res.data : []);    } catch (err) {
+      setDocuments(Array.isArray(res.data) ? res.data : []);
+    } catch (err) {
       showToast("Failed to load documents", "error");
     } finally {
       setLoadingDocs(false);
@@ -45,7 +45,7 @@ const Sidebar = () => {
     try {
       const res = await uploadDocument(file);
       const newDoc = res.data;
-      setDocuments(prev => [newDoc, ...prev]);
+      setDocuments((prev) => [newDoc, ...prev]);
       setActiveDocId(newDoc.id);
       showToast(`"${newDoc.name}" uploaded successfully`);
     } catch (err) {
@@ -56,22 +56,28 @@ const Sidebar = () => {
     }
   };
 
-  const handleDelete = async (e, docId) => {
-    e.stopPropagation();
-    if (!confirm("Delete this document?")) return;
+  const requestDelete = (doc) => {
+    setPendingDelete({ id: doc.id, name: doc.name });
+  };
+
+  const confirmDelete = async () => {
+    const docId = pendingDelete.id;
+    setPendingDelete(null);
 
     try {
       await deleteDocument(docId);
-      setDocuments(prev => prev.filter(d => d.id !== docId));
+      setDocuments((prev) => prev.filter((d) => d.id !== docId));
       if (activeDocId === docId) setActiveDocId(null);
       showToast("Document deleted");
     } catch (err) {
-      const message = err.response?.data?.detail || "Failed to delete document";
-      showToast(message, "error");
+      showToast(err.response?.data?.detail || "Delete failed", "error");
     }
   };
 
-  const onDragOver = (e) => { e.preventDefault(); setDragging(true); };
+  const onDragOver = (e) => {
+    e.preventDefault();
+    setDragging(true);
+  };
   const onDragLeave = () => setDragging(false);
   const onDrop = (e) => {
     e.preventDefault();
@@ -100,17 +106,23 @@ const Sidebar = () => {
       <div className="sidebar-list">
         {loadingDocs ? (
           <div className="sidebar-skeleton">
-            {[1, 2, 3].map(i => (
+            {[1, 2, 3].map((i) => (
               <div key={i} className="sidebar-skeleton-item">
-                <div className="skeleton-line" style={{ width: "70%", height: "13px" }}></div>
-                <div className="skeleton-line" style={{ width: "45%", height: "10px", marginTop: "6px" }}></div>
+                <div
+                  className="skeleton-line"
+                  style={{ width: "70%", height: "13px" }}
+                ></div>
+                <div
+                  className="skeleton-line"
+                  style={{ width: "45%", height: "10px", marginTop: "6px" }}
+                ></div>
               </div>
             ))}
           </div>
         ) : documents.length === 0 ? (
           <div className="sidebar-empty">No documents yet</div>
         ) : (
-          documents.map(doc => (
+          documents.map((doc) => (
             <div
               key={doc.id}
               className={`sidebar-item ${activeDocId === doc.id ? "active" : ""}`}
@@ -120,7 +132,7 @@ const Sidebar = () => {
                 <div className="sidebar-item-name">{doc.name}</div>
                 <button
                   className="delete-btn"
-                  onClick={(e) => handleDelete(e, doc.id)}
+                  onClick={() => requestDelete(doc)}
                   title="Delete document"
                 >
                   ✕
@@ -132,6 +144,12 @@ const Sidebar = () => {
             </div>
           ))
         )}
+        <ConfirmModal
+          isOpen={pendingDelete !== null}
+          docName={pendingDelete?.name}
+          onConfirm={confirmDelete}
+          onCancel={() => setPendingDelete(null)}
+        />
       </div>
 
       <div className="sidebar-footer">
@@ -142,7 +160,11 @@ const Sidebar = () => {
           onDrop={onDrop}
           onClick={() => !uploading && fileInputRef.current.click()}
         >
-          {uploading ? "Uploading..." : dragging ? "Drop to upload" : "Drop file or click to browse"}
+          {uploading
+            ? "Uploading..."
+            : dragging
+              ? "Drop to upload"
+              : "Drop file or click to browse"}
         </div>
         <input
           ref={fileInputRef}
