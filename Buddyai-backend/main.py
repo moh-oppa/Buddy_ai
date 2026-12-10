@@ -257,6 +257,7 @@ async def chat_stream(request: Request, body: ChatRequest, doc_id: str, db: Sess
     messages = [{"role": "system", "content": system_prompt}]
 
     for msg in body.history:
+        #ggffdds
         messages.append({"role": msg.role, "content": msg.content})
 
     messages.append({"role": "user", "content": body.message})
