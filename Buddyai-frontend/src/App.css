@@ -32,7 +32,6 @@
   overflow: hidden;
 }
 
-/* Sidebar */
 .sidebar {
   width: 280px;
   flex-shrink: 0;
@@ -160,7 +159,6 @@
   background: var(--red-bg);
 }
 
-/* Workspace */
 .workspace {
   flex: 1;
   display: flex;
@@ -212,7 +210,6 @@
   display: flex;
   flex-direction: column;
 }
-/* Empty state */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -235,7 +232,6 @@
 
 .empty-state p { font-size: 13px; max-width: 300px; }
 
-/* Tab panels */
 .tab-panel {
   display: flex;
   flex-direction: column;
@@ -255,7 +251,6 @@
   font-style: normal;
 }
 
-/* Shared buttons */
 .generate-btn {
   align-self: flex-start;
   padding: 9px 20px;
@@ -331,7 +326,6 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Chat container */
 .chat-container {
   display: flex;
   flex-direction: column;
@@ -367,7 +361,6 @@
 
 .clear-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-/* Message area */
 .chat-messages {
   flex: 1;
   overflow-y: auto;
@@ -389,7 +382,6 @@
 
 .chat-empty strong { color: var(--text); }
 
-/* Messages */
 .message {
   display: flex;
   flex-direction: column;
@@ -436,7 +428,6 @@
   padding: 0 4px;
 }
 
-/* Typing indicator */
 .typing-indicator {
   display: flex;
   gap: 5px;
@@ -460,7 +451,6 @@
   30% { transform: translateY(-5px); opacity: 1; }
 }
 
-/* Input bar */
 .chat-input-bar {
   display: flex;
   gap: 10px;
@@ -553,14 +543,12 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Summary actions row */
 .summary-actions {
   display: flex;
   gap: 10px;
   align-items: center;
 }
 
-/* Copy button */
 .copy-btn {
   padding: 9px 18px;
   background: transparent;
@@ -579,7 +567,6 @@
   background: var(--green-bg);
 }
 
-/* Loading skeleton */
 .summary-skeleton {
   display: flex;
   flex-direction: column;
@@ -599,7 +586,6 @@
   50% { opacity: 1; }
 }
 
-/* Summary output */
 .summary-output {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -630,7 +616,6 @@
   white-space: pre-wrap;
 }
 
-/* Empty state */
 .summary-empty {
   padding: 32px 0;
   color: var(--muted);
@@ -643,7 +628,6 @@
   gap: 24px;
 }
 
-/* Each category section */
 .extract-section {
   display: flex;
   flex-direction: column;
@@ -686,14 +670,12 @@
   padding: 4px 0;
 }
 
-/* Chips container */
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 
-/* Base chip */
 .chip {
   font-size: 12px;
   padding: 4px 10px;
@@ -703,7 +685,6 @@
   white-space: nowrap;
 }
 
-/* Chip colour variants */
 .chip-teal {
   background: var(--teal-bg);
   color: var(--teal);
@@ -722,7 +703,6 @@
   border-color: var(--purple-dim);
 }
 
-/* Loading skeleton for extract */
 .extract-skeleton {
   display: flex;
   flex-direction: column;
@@ -764,12 +744,10 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Sidebar item hover transition — already set but ensure smooth */
 .sidebar-item {
   transition: background 0.12s, border-color 0.12s, opacity 0.12s;
 }
 
-/* Sidebar skeleton */
 .sidebar-skeleton {
   display: flex;
   flex-direction: column;
@@ -784,7 +762,6 @@
   border: 1px solid var(--border);
 }
 
-/* File size readable format already in sidebar — ensure muted styling */
 .sidebar-item-meta {
   font-size: 11px;
   color: var(--muted);
@@ -793,7 +770,6 @@
   letter-spacing: 0.02em;
 }
 
-/* Focus styles for accessibility */
 button:focus-visible {
   outline: 2px solid var(--teal-dim);
   outline-offset: 2px;
@@ -804,7 +780,6 @@ textarea:focus-visible {
   border-color: var(--teal-dim);
 }
 
-/* Scrollbar styling */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {

@@ -35,10 +35,10 @@ const SummaryTab = () => {
     setLoading(true);
     try {
       const res = await summarizeDocument(activeDoc.id, selectedStyle);
-      setCache(prev => ({ ...prev, [selectedStyle]: res.data.summary })); // ← Axios: res.data
+      setCache(prev => ({ ...prev, [selectedStyle]: res.data.summary })); 
     } catch (err) {
       const message = err.response?.data?.detail || "Summarisation failed";
-      showToast(message, "error");                                         // ← Axios: err.response.data.detail
+      showToast(message, "error");                                         
     } finally {
       setLoading(false);
     }

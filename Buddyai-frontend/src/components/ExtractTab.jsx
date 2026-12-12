@@ -13,10 +13,10 @@ const ExtractTab = () => {
     setLoading(true);
     try {
       const res = await extractFromDocument(activeDoc.id);
-      setResults(res.data);                                    // ← Axios: res.data
+      setResults(res.data);                                   
     } catch (err) {
       const message = err.response?.data?.detail || "Extraction failed";
-      showToast(message, "error");                             // ← Axios: err.response.data.detail
+      showToast(message, "error");                             
     } finally {
       setLoading(false);
     }
