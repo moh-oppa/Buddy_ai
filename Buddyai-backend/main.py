@@ -266,4 +266,5 @@ async def chat_stream(request: Request, body: ChatRequest, doc_id: str, db: Sess
         raise RuntimeError(f"Unable to complete action: {e}")
 
     async for chunk in response:
+        #hhfahtrs
         yield chunk["message"]["content"]
