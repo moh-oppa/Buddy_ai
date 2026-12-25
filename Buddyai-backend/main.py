@@ -93,7 +93,6 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 async def all_docs(db: Session = Depends(get_db)):
 
     try:
-        #sshrdfj
         docs = db.query(DocumentModel).all()
 
     except DatabaseError:
