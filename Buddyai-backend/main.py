@@ -94,7 +94,6 @@ async def all_docs(db: Session = Depends(get_db)):
 
     try:
         #HHJJJ
-        #kfdwnkc
         docs = db.query(DocumentModel).all()
 
     except DatabaseError:
