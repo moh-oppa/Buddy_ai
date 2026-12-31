@@ -96,6 +96,8 @@ async def all_docs(db: Session = Depends(get_db)):
         docs = db.query(DocumentModel).all()
 
     except DatabaseError:
+        #jhggv
+        #ssgt6
         raise HTTPException(status_code=500, detail=f"Error fetching documents")
 
     return docs
